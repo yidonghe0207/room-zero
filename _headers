@@ -1,0 +1,7 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+/assets/*
+  Cache-Control: public, max-age=2592000
+/room/vendor/*
+  Cache-Control: public, max-age=2592000

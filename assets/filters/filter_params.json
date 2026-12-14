@@ -1,0 +1,89 @@
+{
+ "_doc": "Parameters of rz_filter.frag.glsl. Each becomes `uniform float u_<key>;`. 'lut': true = pointwise colour grade, baked into luts/<filter>.cube. Pixel sizes refer to a 720 px tall frame.",
+ "groups": [
+  {"id": "tone", "zh": "色调（会烘焙进 LUT）", "params": [
+   {"key": "exposure", "zh": "曝光", "min": -2, "max": 2, "step": 0.01, "def": 0, "lut": true},
+   {"key": "contrast", "zh": "对比度", "min": 0.3, "max": 2, "step": 0.01, "def": 1, "lut": true},
+   {"key": "saturation", "zh": "饱和度", "min": 0, "max": 2, "step": 0.01, "def": 1, "lut": true},
+   {"key": "temperature", "zh": "色温（冷↔暖）", "min": -1, "max": 1, "step": 0.01, "def": 0, "lut": true},
+   {"key": "tint", "zh": "色调（绿↔品红）", "min": -1, "max": 1, "step": 0.01, "def": 0, "lut": true},
+   {"key": "highlights", "zh": "压高光", "min": 0, "max": 1, "step": 0.01, "def": 0, "lut": true},
+   {"key": "fade", "zh": "褪色（抬黑位）", "min": 0, "max": 0.4, "step": 0.005, "def": 0, "lut": true},
+   {"key": "shadow_hue", "zh": "暗部色相", "min": 0, "max": 360, "step": 1, "def": 210, "lut": true, "hue": true},
+   {"key": "shadow_tint", "zh": "暗部染色", "min": 0, "max": 1, "step": 0.01, "def": 0, "lut": true},
+   {"key": "highlight_hue", "zh": "亮部色相", "min": 0, "max": 360, "step": 1, "def": 40, "lut": true, "hue": true},
+   {"key": "highlight_tint", "zh": "亮部染色", "min": 0, "max": 1, "step": 0.01, "def": 0, "lut": true},
+   {"key": "mono", "zh": "黑白", "min": 0, "max": 1, "step": 0.01, "def": 0, "lut": true}
+  ]},
+  {"id": "optics", "zh": "光学", "params": [
+   {"key": "blur", "zh": "模糊（px）", "min": 0, "max": 20, "step": 0.1, "def": 0},
+   {"key": "glow", "zh": "柔光（Orton）", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "bloom", "zh": "高光溢出", "min": 0, "max": 1.5, "step": 0.01, "def": 0},
+   {"key": "bloom_threshold", "zh": "溢出阈值", "min": 0, "max": 0.98, "step": 0.01, "def": 0.7},
+   {"key": "bloom_radius", "zh": "溢出半径（px）", "min": 4, "max": 48, "step": 1, "def": 18},
+   {"key": "bloom_hue", "zh": "溢出色相", "min": 0, "max": 360, "step": 1, "def": 30, "hue": true},
+   {"key": "bloom_tint", "zh": "溢出染色", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "sparkle", "zh": "星芒", "min": 0, "max": 1.5, "step": 0.01, "def": 0},
+   {"key": "chroma", "zh": "色散（px）", "min": 0, "max": 14, "step": 0.1, "def": 0},
+   {"key": "vignette", "zh": "暗角", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "letterbox", "zh": "宽银幕黑边", "min": 0, "max": 0.2, "step": 0.005, "def": 0}
+  ]},
+  {"id": "fog", "zh": "雾", "params": [
+   {"key": "fog", "zh": "雾浓度", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "fog_hue", "zh": "雾色相", "min": 0, "max": 360, "step": 1, "def": 210, "hue": true},
+   {"key": "fog_sat", "zh": "雾饱和", "min": 0, "max": 1, "step": 0.01, "def": 0.05},
+   {"key": "fog_value", "zh": "雾亮度", "min": 0, "max": 1, "step": 0.01, "def": 0.8},
+   {"key": "fog_gradient", "zh": "雾分布（下↔上）", "min": -1, "max": 1, "step": 0.01, "def": 0}
+  ]},
+  {"id": "texture", "zh": "胶片质感", "params": [
+   {"key": "grain", "zh": "颗粒", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "grain_size", "zh": "颗粒大小", "min": 0.5, "max": 4, "step": 0.1, "def": 1},
+   {"key": "grain_color", "zh": "彩色颗粒", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "scanlines", "zh": "扫描线", "min": 0, "max": 1, "step": 0.01, "def": 0}
+  ]},
+  {"id": "stylize", "zh": "风格化", "params": [
+   {"key": "painterly", "zh": "油画笔触（半径）", "min": 0, "max": 8, "step": 1, "def": 0},
+   {"key": "warp", "zh": "笔触扭动", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "warp_scale", "zh": "扭动尺度", "min": 1, "max": 24, "step": 0.5, "def": 8},
+   {"key": "edges", "zh": "描边", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "posterize", "zh": "色阶数（0=关）", "min": 0, "max": 32, "step": 1, "def": 0},
+   {"key": "dither", "zh": "抖动", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "pixelate", "zh": "像素块（px）", "min": 0, "max": 24, "step": 1, "def": 0},
+   {"key": "halftone", "zh": "网点", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "halftone_size", "zh": "网点大小", "min": 2, "max": 14, "step": 0.5, "def": 5}
+  ]},
+  {"id": "overlay", "zh": "叠加效果", "params": [
+   {"key": "leak", "zh": "漏光", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "leak_hue", "zh": "漏光色相", "min": 0, "max": 360, "step": 1, "def": 25, "hue": true},
+   {"key": "leak_angle", "zh": "漏光方向", "min": 0, "max": 360, "step": 1, "def": 20},
+   {"key": "leak_size", "zh": "漏光范围", "min": 0.1, "max": 1, "step": 0.01, "def": 0.5},
+   {"key": "glitch", "zh": "故障", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "rain", "zh": "雨滴", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "rain_size", "zh": "雨滴大小", "min": 0.3, "max": 3, "step": 0.05, "def": 1},
+   {"key": "petals", "zh": "花瓣", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "petal_size", "zh": "花瓣大小", "min": 0.3, "max": 3, "step": 0.05, "def": 1},
+   {"key": "petal_hue", "zh": "花瓣色相", "min": 0, "max": 360, "step": 1, "def": 340, "hue": true}
+  ]},
+  {"id": "camera", "zh": "相机与画框（Dazz overlay）", "params": [
+   {"key": "fisheye", "zh": "鱼眼畸变", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "fisheye_circle", "zh": "圆形取景（外圈黑）", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "tiltshift", "zh": "移轴模糊", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "tiltshift_pos", "zh": "移轴焦点高度", "min": 0, "max": 1, "step": 0.01, "def": 0.5},
+   {"key": "tiltshift_width", "zh": "移轴清晰带宽", "min": 0.05, "max": 0.6, "step": 0.01, "def": 0.22},
+   {"key": "halfframe", "zh": "半格双联（>0.5 开）", "min": 0, "max": 1, "step": 1, "def": 0},
+   {"key": "gate", "zh": "圆角片门（Super 8）", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "dust", "zh": "灰尘与划痕", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "frame", "zh": "相框边宽", "min": 0, "max": 0.2, "step": 0.002, "def": 0},
+   {"key": "frame_bottom", "zh": "相框底边加宽（拍立得）", "min": 0, "max": 0.35, "step": 0.005, "def": 0},
+   {"key": "frame_value", "zh": "相框亮度", "min": 0, "max": 1, "step": 0.01, "def": 0.95},
+   {"key": "frame_warm", "zh": "相框偏暖（泛黄）", "min": 0, "max": 1, "step": 0.01, "def": 0.15},
+   {"key": "datestamp", "zh": "日期戳", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "datestamp_hue", "zh": "日期戳色相", "min": 0, "max": 360, "step": 1, "def": 25, "hue": true},
+   {"key": "datestamp_sat", "zh": "日期戳饱和（0 = 白字，监控）", "min": 0, "max": 1, "step": 0.01, "def": 0.9}
+  ]},
+  {"id": "dream", "zh": "梦幻叠加", "params": [
+   {"key": "edgeblur", "zh": "四周虚化（凡士林镜头）", "min": 0, "max": 1, "step": 0.01, "def": 0},
+   {"key": "ghost", "zh": "叠影（玻璃反射 / 双重曝光）", "min": 0, "max": 1, "step": 0.01, "def": 0}
+  ]}
+ ]
+}

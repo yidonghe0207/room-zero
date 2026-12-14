@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room Zero</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="coi.js"></script>
+<script src="js/theme.js" data-labels="White/Black"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body class="entry">
+
+<!-- 00 · the cover (filled in by entry.js): the open shoebox, turning -->
+<section id="entry" aria-label="Room Zero"></section>
+
+<!-- the box, and everything drawn over it -->
+<div id="frame" class="on" aria-label="The room">
+  <canvas id="cv" tabindex="0"></canvas>
+  <img id="lift" alt="" aria-hidden="true">
+  <div id="notes" aria-hidden="true"></div>
+  <svg id="marks" aria-hidden="true"></svg>
+</div>
+<div id="sheet50" hidden aria-label="The kept view through 50 film looks"></div>
+
+<!-- 09 · what remains: the kept frame, in the middle of the page -->
+<section id="after" aria-label="What remains">
+  <figure><img id="keep" alt="The view you kept"><figcaption id="no" class="mono"></figcaption></figure>
+</section>
+
+<!-- the four corners of every page after the cover, in the cover's type -->
+<div id="ui">
+  <div class="c tl"><button id="home" type="button">Room Zero</button><span id="where"></span></div>
+  <div class="c tr">
+    <div id="tr"></div>
+    <div id="walkCtl">
+      <button id="eyesBtn" type="button" aria-pressed="false" class="eyes"><i></i><span id="eyesLbl">Eyes open</span></button>
+      <button id="procBtn" type="button">How it works</button>
+    </div>
+  </div>
+  <div class="c bl">
+    <div id="blTop" class="mono"><span id="cnt"></span><span id="keys">WASD walk · shift faster · click to look · <b id="autoLbl">T auto walk off</b> · E eyes · P how it works</span></div>
+    <div class="field">
+      <div id="ghost" class="ghost" aria-hidden="true"></div>
+      <textarea id="txt" rows="1" maxlength="400" spellcheck="false" aria-label="Write down something that happened in a room, up to 400 characters"></textarea>
+      <div id="reading" class="reading" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="c br">
+    <span id="hint" class="mono"></span>
+    <div class="nav">
+      <button id="back" type="button"><span class="ar" aria-hidden="true">←</span><span id="backLbl">Back</span></button>
+      <button id="next" type="button"><span id="nextLbl">Next</span><span class="ar" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <div id="ledger" aria-hidden="true"></div>
+  <button id="snd" type="button" class="mono">Sound on</button>
+</div>
+
+<div id="camline" class="mono" aria-hidden="true"></div>
+<div id="lidT" class="lid" aria-hidden="true"></div>
+<div id="lidB" class="lid" aria-hidden="true"></div>
+
+<!-- How it works, and behind it all the numbers -->
+<section id="how" aria-label="How it works" hidden><div id="howIn"></div></section>
+<aside id="sheet" aria-label="All the numbers" hidden><div id="sheetIn"></div></aside>
+
+<div id="dev" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
